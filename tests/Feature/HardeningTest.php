@@ -104,11 +104,40 @@ class HardeningTest extends TestCase
 
     public function test_the_proxy_list_can_be_narrowed_from_the_environment(): void
     {
-        // '*' is only correct behind a balancer that strips inbound
-        // X-Forwarded-* headers; anything else must be able to pin it.
-        $config = require config_path('trustedproxy.php');
+        $this->assertSame(['10.0.0.1', '10.0.0.2'], $this->proxiesFor('10.0.0.1, 10.0.0.2'));
+        $this->assertSame('*', $this->proxiesFor('*'));
+    }
 
-        $this->assertArrayHasKey('proxies', $config);
+    public function test_no_proxy_is_trusted_when_the_environment_says_nothing(): void
+    {
+        // Trusting '*' by default let any visitor pick a new address per
+        // request with X-Forwarded-For, resetting every IP-keyed throttle.
+        $this->assertSame([], $this->proxiesFor(null));
+        $this->assertSame([], $this->proxiesFor(''));
+    }
+
+    private function proxiesFor(?string $value): array|string
+    {
+        $previous = getenv('TRUSTED_PROXIES');
+
+        putenv($value === null ? 'TRUSTED_PROXIES' : "TRUSTED_PROXIES={$value}");
+
+        if ($value === null) {
+            unset($_ENV['TRUSTED_PROXIES'], $_SERVER['TRUSTED_PROXIES']);
+        } else {
+            $_ENV['TRUSTED_PROXIES'] = $_SERVER['TRUSTED_PROXIES'] = $value;
+        }
+
+        try {
+            return (require config_path('trustedproxy.php'))['proxies'];
+        } finally {
+            putenv($previous === false ? 'TRUSTED_PROXIES' : "TRUSTED_PROXIES={$previous}");
+            if ($previous === false) {
+                unset($_ENV['TRUSTED_PROXIES'], $_SERVER['TRUSTED_PROXIES']);
+            } else {
+                $_ENV['TRUSTED_PROXIES'] = $_SERVER['TRUSTED_PROXIES'] = $previous;
+            }
+        }
     }
 
     public function test_the_session_cookie_is_secure_only_by_configuration(): void

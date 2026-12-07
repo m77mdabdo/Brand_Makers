@@ -20,23 +20,21 @@ return [
     |   - $request->ip() is the balancer's address, so rate limiting keys
     |     every visitor to the same bucket.
     |
-    | THE DEFAULT IS '*', AND THAT IS A REAL TRADE-OFF. Trusting every proxy
-    | means trusting whatever X-Forwarded-For a client sends — UNLESS the
-    | balancer overwrites it, which every managed one (ALB, Cloudflare,
-    | nginx with the standard config) does. It is the right default because
-    | the alternative — a wrong or empty list — fails silently and
-    | confusingly, whereas this fails only if the app is exposed directly to
-    | the internet with no proxy at all.
+    | THE DEFAULT IS NOBODY. Unset or empty, no proxy is trusted and
+    | $request->ip() is the address that actually connected. That is the
+    | only safe answer for a host with no balancer in front (Hostinger
+    | shared hosting behind LiteSpeed): trusting '*' there lets any
+    | visitor send X-Forwarded-For with a new address on every request,
+    | which resets every IP-keyed rate limit — the contact form, the
+    | booking form and the login throttle alike.
     |
-    | IF THE APP IS REACHABLE WITHOUT GOING THROUGH THE BALANCER, set
-    | TRUSTED_PROXIES to the balancer's actual addresses (comma-separated).
-    | An attacker could otherwise spoof their IP for rate limiting and for
-    | anything that logs it.
+    | BEHIND CLOUDFLARE OR ANOTHER BALANCER, list its addresses here
+    | (comma-separated). Use '*' only behind a balancer that overwrites
+    | inbound X-Forwarded-* headers and that is the sole way in.
     |
     */
 
     'proxies' => match (true) {
-        env('TRUSTED_PROXIES') === null => '*',
         env('TRUSTED_PROXIES') === '*' => '*',
         default => array_values(array_filter(array_map('trim', explode(',', (string) env('TRUSTED_PROXIES'))))),
     },

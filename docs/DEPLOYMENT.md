@@ -140,10 +140,11 @@ LOG_DAILY_DAYS=14
 LOG_DEPRECATIONS_CHANNEL=null
 
 # ── Proxies ──────────────────────────────────────────────────────────
-# Only if a CDN/proxy (Cloudflare) sits in front. Behind LiteSpeed alone, leave unset.
+# Only if a CDN/proxy (Cloudflare) sits in front. Behind LiteSpeed alone, leave unset:
+# unset trusts no proxy, so $request->ip() is the real client address.
 # Wrong values let a client spoof its own IP, which reaches rate limiting
 # and the (truncated) visitor-session IP.
-# TRUSTED_PROXIES=*
+# TRUSTED_PROXIES=173.245.48.0/20,103.21.244.0/22,...   (Cloudflare's published ranges)
 
 # ── Admin bootstrap (REQUIRED — the seeder throws without these) ──────
 # AdminUserSeeder refuses to fall back to its published dev credentials
