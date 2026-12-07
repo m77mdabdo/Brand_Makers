@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/status-launch_ready_code-2EA043?style=for-the-badge" alt="Launch-ready code">
 <img src="https://img.shields.io/badge/العربية_+_English-RTL_first-E86A22?style=for-the-badge" alt="Arabic and English">
 
-![PHP 8.2+](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
+![PHP 8.4+](https://img.shields.io/badge/PHP-8.4%2B-777BB4?logo=php&logoColor=white)
 ![Laravel 12](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
 ![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 ![Alpine.js 3](https://img.shields.io/badge/Alpine.js-3-8BC0D0?logo=alpinedotjs&logoColor=white)
@@ -368,7 +368,7 @@ docs/                      # data-layer reference, deployment guide, screenshots
 
 | Layer | Technology |
 |---|---|
-| Backend | Laravel 12 · PHP 8.2+ |
+| Backend | Laravel 12 · PHP 8.4+ |
 | Database | MySQL 8 (SQLite in-memory for tests) |
 | Frontend | Blade · Tailwind CSS 3 · Alpine.js 3 (+ Focus) · Vite 7 |
 | Translations | `spatie/laravel-translatable`: every human-readable field is a JSON column |
@@ -414,7 +414,7 @@ docs/                      # data-layer reference, deployment guide, screenshots
 
 ### Requirements
 
-PHP 8.2+ (with `intl`, `mbstring`, `pdo_mysql`) · Composer 2 · Node 18+ · MySQL 8
+PHP 8.4+ (with `intl`, `mbstring`, `pdo_mysql`) · Composer 2 · Node 18+ · MySQL 8
 
 ### Local installation
 

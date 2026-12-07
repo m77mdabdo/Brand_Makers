@@ -1,7 +1,7 @@
 # Creative Mark — Deployment to Hostinger
 
 Target: Hostinger shared/business hosting (hPanel, LiteSpeed, MySQL).
-Stack as built: **Laravel 12 · PHP 8.2+ · MySQL 8 · Vite/Tailwind 3 · Alpine 3**.
+Stack as built: **Laravel 12 · PHP 8.4+ · MySQL 8 · Vite/Tailwind 3 · Alpine 3**.
 
 See the **Roadmap** section of the [README](../README.md#roadmap) for what remains before a public launch.
 
@@ -11,7 +11,7 @@ See the **Roadmap** section of the [README](../README.md#roadmap) for what remai
 
 ### PHP
 
-**8.2 minimum** (`composer.json` requires `^8.2`); built and tested on **8.5.2**. Select the highest 8.x Hostinger offers in **hPanel → Advanced → PHP Configuration**.
+**8.4 minimum** (`composer.json` requires `^8.4`; the locked Symfony 8 packages refuse anything older, so `composer install` fails on 8.2 and 8.3); built and tested on **8.5.2**. Select the highest 8.x Hostinger offers in **hPanel → Advanced → PHP Configuration**.
 
 Extensions — all verified loaded in the build environment:
 
