@@ -79,7 +79,7 @@
                                             value="{{ old("days.{$i}.opens_at", substr((string) $day->opens_at, 0, 5)) }}"
                                             class="block min-h-[44px] w-full rounded-lg border-line bg-white text-sm text-ink shadow-sm focus:border-petrol focus:ring-petrol"
                                         >
-                                        <x-input-error :messages="$errors->get(\"days.{$i}.opens_at\")" class="mt-1" />
+                                        <x-input-error :messages="$errors->get('days.'.$i.'.opens_at')" class="mt-1" />
                                     </td>
                                     <td class="px-3 py-3">
                                         <input
@@ -89,7 +89,7 @@
                                             value="{{ old("days.{$i}.closes_at", substr((string) $day->closes_at, 0, 5)) }}"
                                             class="block min-h-[44px] w-full rounded-lg border-line bg-white text-sm text-ink shadow-sm focus:border-petrol focus:ring-petrol"
                                         >
-                                        <x-input-error :messages="$errors->get(\"days.{$i}.closes_at\")" class="mt-1" />
+                                        <x-input-error :messages="$errors->get('days.'.$i.'.closes_at')" class="mt-1" />
                                     </td>
                                     <td class="px-3 py-3">
                                         <input
@@ -99,7 +99,7 @@
                                             value="{{ old("days.{$i}.slot_minutes", $day->slot_minutes) }}"
                                             class="block min-h-[44px] w-full rounded-lg border-line bg-white text-sm text-ink shadow-sm focus:border-petrol focus:ring-petrol"
                                         >
-                                        <x-input-error :messages="$errors->get(\"days.{$i}.slot_minutes\")" class="mt-1" />
+                                        <x-input-error :messages="$errors->get('days.'.$i.'.slot_minutes')" class="mt-1" />
                                     </td>
                                     <td class="px-3 py-3">
                                         <input
@@ -109,7 +109,7 @@
                                             value="{{ old("days.{$i}.capacity", $day->capacity) }}"
                                             class="block min-h-[44px] w-full rounded-lg border-line bg-white text-sm text-ink shadow-sm focus:border-petrol focus:ring-petrol"
                                         >
-                                        <x-input-error :messages="$errors->get(\"days.{$i}.capacity\")" class="mt-1" />
+                                        <x-input-error :messages="$errors->get('days.'.$i.'.capacity')" class="mt-1" />
                                     </td>
                                 </tr>
                             @endforeach

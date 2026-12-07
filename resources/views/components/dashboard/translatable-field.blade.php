@@ -88,7 +88,7 @@
                     >
                 @endif
 
-                <x-input-error :messages="$errors->get(\"{$name}.{$locale}\")" class="mt-1" />
+                <x-input-error :messages="$errors->get($name.'.'.$locale)" class="mt-1" />
             </div>
         @endforeach
     </div>

@@ -96,7 +96,7 @@
                                                     >
                                                 @endif
 
-                                                <x-input-error :messages="$errors->get(\"settings.{$key}.{$locale}\")" class="mt-1" />
+                                                <x-input-error :messages="$errors->get('settings.'.$key.'.'.$locale)" class="mt-1" />
                                             </div>
                                         @endforeach
                                     </div>
@@ -128,7 +128,7 @@
                                     <p class="ms-8 mt-1 text-xs text-muted-ink">{{ __('dashboard.settings.field_help.'.$key) }}</p>
                                 @endif
 
-                                <x-input-error :messages="$errors->get(\"settings.{$key}\")" class="mt-2" />
+                                <x-input-error :messages="$errors->get('settings.'.$key)" class="mt-2" />
 
                             @else
                                 <x-input-label :for="$key" :value="$label" />
@@ -172,7 +172,7 @@
                                     <p class="mt-1 text-xs text-muted-ink">{{ __('dashboard.settings.field_help.'.$key) }}</p>
                                 @endif
 
-                                <x-input-error :messages="$errors->get(\"settings.{$key}\")" class="mt-2" />
+                                <x-input-error :messages="$errors->get('settings.'.$key)" class="mt-2" />
                             @endif
                         </div>
                     @endforeach
