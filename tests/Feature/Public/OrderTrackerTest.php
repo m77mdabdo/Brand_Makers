@@ -383,4 +383,23 @@ class OrderTrackerTest extends TestCase
             ->assertSee(__('site.tracker.cancelled_note'), false)
             ->assertSee($this->order->reference, false);
     }
+
+    public function test_the_reference_is_prefilled_from_the_link_the_client_was_sent(): void
+    {
+        $this->get(route('orders.track', ['ref' => 'cm-2026-abc123']))
+            ->assertOk()
+            ->assertSee('value="CM-2026-ABC123"', false);
+    }
+
+    public function test_the_site_links_to_the_tracker_from_home_and_footer(): void
+    {
+        $this->seed();
+
+        $html = $this->get(route('home'))->assertOk()->getContent();
+
+        $this->assertStringContainsString(__('site.home_tracker.cta'), $html);
+        $this->assertGreaterThanOrEqual(2, substr_count($html, 'href="'.route('orders.track').'"'));
+        $this->assertStringContainsString('href="'.route('faqs.index').'"', $html);
+        $this->assertStringContainsString('href="'.route('countries.index').'"', $html);
+    }
 }

@@ -53,7 +53,10 @@
                     <li><a href="{{ lroute('home') }}" class="transition hover:text-amber">{{ __('site.nav.home') }}</a></li>
                     <li><a href="{{ lroute('pages.about') }}" class="transition hover:text-amber">{{ __('site.footer.links_about') }}</a></li>
                     <li><a href="{{ lroute('pages.our-process') }}" class="transition hover:text-amber">{{ __('site.footer.links_process') }}</a></li>
-                    <li><a href="{{ lroute('home') }}#packages" class="transition hover:text-amber">{{ __('site.packages.eyebrow') }}</a></li>
+                    <li><a href="{{ lroute('packages.index') }}" class="transition hover:text-amber">{{ __('site.packages.label') }}</a></li>
+                    <li><a href="{{ lroute('faqs.index') }}" class="transition hover:text-amber">{{ __('site.faq.label') }}</a></li>
+                    <li><a href="{{ lroute('countries.index') }}" class="transition hover:text-amber">{{ __('site.countries.label') }}</a></li>
+                    <li><a href="{{ lroute('orders.track') }}" class="transition hover:text-amber">{{ __('site.tracker.label') }}</a></li>
                 </ul>
             </nav>
 

@@ -153,6 +153,22 @@ class OrderManagementTest extends TestCase
         $this->assertStringNotContainsString($code, json_encode($order->getAttributes()));
     }
 
+    public function test_the_admin_gets_a_ready_message_with_the_link_reference_and_code(): void
+    {
+        $response = $this->actingAs($this->admin)->post(route('dashboard.orders.store'), $this->payload());
+
+        $code = session('issued_tracking_code');
+        $order = Order::sole();
+
+        $html = $this->actingAs($this->admin)->get($response->headers->get('Location'))->getContent();
+        $link = route('orders.track', ['ref' => $order->reference]);
+
+        $this->assertStringContainsString(e($link), $html);
+        $this->assertStringContainsString(__('dashboard.orders.client_message_copy'), $html);
+        // The code goes in the message, never in the link.
+        $this->assertStringNotContainsString($code, $link);
+    }
+
     public function test_the_code_is_never_readable_again(): void
     {
         $this->actingAs($this->admin)->post(route('dashboard.orders.store'), $this->payload());

@@ -30,6 +30,47 @@
             {{-- Selectable in one gesture, and wrapping rather than
                  overflowing: this is 64 characters somebody has to copy. --}}
             <p class="mt-4 select-all break-all rounded-xl bg-cream p-4 font-mono text-sm text-ink" dir="ltr">{{ $issuedCode }}</p>
+
+            {{-- The whole message the client needs, ready to paste into
+                 WhatsApp or an email: the tracking page (with the
+                 reference pre-filled), the reference and the code. The
+                 code is kept OUT of the link on purpose — a URL ends up in
+                 browser history and server logs. --}}
+            @php
+                $clientMessage = __('dashboard.orders.client_message', [
+                    'name' => $order->client_name,
+                    'url' => route('orders.track', ['ref' => $order->reference]),
+                    'reference' => $order->reference,
+                    'code' => $issuedCode,
+                ]);
+            @endphp
+            <div class="mt-5" x-data="{ copied: false }">
+                <h3 class="text-sm font-black text-ink">{{ __('dashboard.orders.client_message_heading') }}</h3>
+                <textarea
+                    x-ref="message"
+                    readonly
+                    rows="6"
+                    class="mt-2 block w-full rounded-xl border-line bg-cream text-sm text-ink"
+                >{{ $clientMessage }}</textarea>
+                <div class="mt-3 flex flex-wrap gap-3">
+                    <button
+                        type="button"
+                        class="inline-flex min-h-[44px] items-center rounded-lg bg-petrol px-4 text-sm font-bold text-white hover:bg-petrol-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-ink"
+                        @click="navigator.clipboard.writeText($refs.message.value).then(() => { copied = true; setTimeout(() => copied = false, 2500) })"
+                    >
+                        <span x-show="! copied">{{ __('dashboard.orders.client_message_copy') }}</span>
+                        <span x-show="copied" x-cloak>{{ __('dashboard.orders.client_message_copied') }}</span>
+                    </button>
+                    @if ($order->client_phone)
+                        <a
+                            href="https://wa.me/{{ preg_replace('/\D+/', '', $order->client_phone) }}?text={{ rawurlencode($clientMessage) }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-[44px] items-center rounded-lg border border-line px-4 text-sm font-bold text-ink hover:border-petrol focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-ink"
+                        >{{ __('dashboard.orders.client_message_whatsapp') }}</a>
+                    @endif
+                </div>
+            </div>
         </div>
     @endif
 

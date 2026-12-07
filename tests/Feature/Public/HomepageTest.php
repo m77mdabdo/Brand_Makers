@@ -476,13 +476,13 @@ class HomepageTest extends TestCase
         $this->assertStringNotContainsString('href="#"', $content);
     }
 
-    public function test_menu_items_without_a_dedicated_page_link_to_the_homepage_section_in_the_current_locale(): void
+    public function test_the_footer_links_the_packages_page_in_the_current_locale(): void
     {
         $this->seed();
 
-        // Arabic homepage anchors have no prefix...
-        $this->get('/')->assertSee('href="'.config('app.url').'#packages"', false);
-        // ...and the English ones stay inside /en.
-        $this->get('/en')->assertSee('href="'.config('app.url').'/en#packages"', false);
+        // Packages has its own page now, so the footer links it rather
+        // than a homepage anchor; each locale stays inside its own tree.
+        $this->get('/')->assertSee('href="'.route('packages.index').'"', false);
+        $this->get('/en')->assertSee('href="'.route('packages.index.en').'"', false);
     }
 }

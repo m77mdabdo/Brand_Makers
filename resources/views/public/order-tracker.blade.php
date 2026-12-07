@@ -175,10 +175,16 @@
 
                     <x-public.form-shell :action="lroute('orders.track.lookup')">
                         <div class="mt-2 grid gap-5 sm:grid-cols-2">
+                            {{-- ?ref= pre-fills the reference from the link
+                                 the client was sent. The reference is not a
+                                 secret (it is printed on invoices); the code
+                                 never travels in a URL, where it would land
+                                 in browser history and server logs. --}}
                             <x-public.form-field
                                 name="reference"
                                 dir="ltr"
                                 :label="__('site.tracker.reference')"
+                                :value="is_string(request()->query('ref')) ? \Illuminate\Support\Str::limit(strtoupper(trim(request()->query('ref'))), 32, '') : null"
                                 required
                             />
                             {{-- type="password" so the code is not left on

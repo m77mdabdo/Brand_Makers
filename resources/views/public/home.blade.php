@@ -273,6 +273,8 @@
                             </li>
                         @endforeach
                     </ol>
+
+                    <a href="{{ lroute('orders.track') }}" class="btn btn-primary mt-6">{{ __('site.home_tracker.cta') }}</a>
                 </div>
 
                 {{-- An ILLUSTRATION of the tracking screen, labelled as
