@@ -177,6 +177,13 @@ Route::post('_visitor/beacon', VisitorBeaconController::class)
 // than through the dual-locale closure above.
 Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
+// Served by Laravel rather than as a static file so its Sitemap line can
+// be the absolute URL the standard requires, on whatever domain this runs.
+Route::get('robots.txt', fn () => response()
+    ->view('seo.robots')
+    ->header('Content-Type', 'text/plain; charset=UTF-8'))
+    ->name('robots');
+
 /*
 |--------------------------------------------------------------------------
 | Authenticated staff

@@ -25,6 +25,18 @@
             {{-- Sanitised on write, never on render — see
                  HtmlSanitizerService. --}}
             <div class="prose-brand">{!! $article->body !!}</div>
+
+            <x-json-ld :data="[
+                '@type' => 'Article',
+                'headline' => $article->title,
+                'datePublished' => $article->published_at?->toIso8601String(),
+                'dateModified' => $article->updated_at?->toIso8601String(),
+                'image' => $article->cover_image ? url(Storage::url($article->cover_image)) : asset('og-image.jpg'),
+                'inLanguage' => app()->getLocale(),
+                'mainEntityOfPage' => url()->current(),
+                'author' => ['@type' => 'Organization', 'name' => __('site.brand.name')],
+                'publisher' => ['@type' => 'Organization', 'name' => __('site.brand.name'), 'logo' => ['@type' => 'ImageObject', 'url' => asset('icon-512.png')]],
+            ]" />
         </div>
     </article>
 

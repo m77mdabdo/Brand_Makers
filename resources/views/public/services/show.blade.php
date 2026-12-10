@@ -19,6 +19,16 @@
                      allow-list — so what reaches here has already had
                      script/style/iframe/on* removed rather than escaped. --}}
                 <div class="prose-brand">{!! $service->body !!}</div>
+
+                <x-json-ld :data="[
+                    '@type' => 'Service',
+                    'name' => $service->name,
+                    'description' => $service->summary,
+                    'serviceType' => $service->name,
+                    'url' => url()->current(),
+                    'areaServed' => ['@type' => 'Country', 'name' => 'Saudi Arabia'],
+                    'provider' => ['@type' => 'ProfessionalService', 'name' => __('site.brand.name'), 'url' => lroute('home')],
+                ]" />
             </div>
 
             <aside class="space-y-5">

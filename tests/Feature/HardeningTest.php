@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Article;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Middleware\TrustProxies;
@@ -239,10 +241,61 @@ class HardeningTest extends TestCase
 
     public function test_robots_disallows_the_staff_areas_and_points_at_the_sitemap(): void
     {
-        $robots = file_get_contents(public_path('robots.txt'));
+        $response = $this->get('/robots.txt')->assertOk();
+        $this->assertStringStartsWith('text/plain', $response->headers->get('Content-Type'));
+        $robots = $response->getContent();
+
+        // The standard requires an absolute sitemap URL.
+        $this->assertStringContainsString('Sitemap: '.route('sitemap'), $robots);
 
         $this->assertStringContainsString('Disallow: /dashboard', $robots);
         $this->assertStringContainsString('Disallow: /login', $robots);
         $this->assertStringContainsString('Sitemap:', $robots);
+    }
+
+    public function test_the_sitemap_lists_every_service_article_and_content_page(): void
+    {
+        $this->seed();
+
+        $xml = $this->get('/sitemap.xml')->assertOk()->getContent();
+
+        foreach (Service::query()->active()->get() as $service) {
+            $this->assertStringContainsString('<loc>'.route('services.show', $service).'</loc>', $xml);
+        }
+
+        foreach (Article::query()->live()->get() as $article) {
+            $this->assertStringContainsString('<loc>'.route('articles.show', $article).'</loc>', $xml);
+        }
+
+        $this->assertStringContainsString('<loc>'.route('pages.activities').'</loc>', $xml);
+        $this->assertStringContainsString('<loc>'.route('pages.why-saudi').'</loc>', $xml);
+    }
+
+    public function test_pages_carry_valid_structured_data(): void
+    {
+        $this->seed();
+
+        $article = Article::query()->live()->firstOrFail();
+        $checks = [
+            route('home') => ['ProfessionalService'],
+            route('faqs.index') => ['ProfessionalService', 'FAQPage'],
+            route('articles.show', $article) => ['Article', 'BreadcrumbList'],
+            route('services.show', Service::query()->active()->firstOrFail()) => ['Service', 'BreadcrumbList'],
+        ];
+
+        foreach ($checks as $url => $types) {
+            preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $this->get($url)->getContent(), $blocks);
+            $found = [];
+
+            foreach ($blocks[1] as $json) {
+                $data = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
+                $this->assertSame('https://schema.org', $data['@context']);
+                $found[] = $data['@type'];
+            }
+
+            foreach ($types as $type) {
+                $this->assertContains($type, $found, "{$type} missing on {$url}");
+            }
+        }
     }
 }

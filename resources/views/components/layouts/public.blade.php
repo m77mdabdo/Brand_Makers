@@ -27,6 +27,31 @@
             :type="$seoType"
         />
 
+        {{-- Who runs the site, for search engines: name, logo, the contact
+             details and profiles that are configured. Unset settings are
+             left out rather than published empty. --}}
+        @php
+            $siteSettings = app(App\Services\Cms\SettingsRepository::class);
+            $orgSameAs = collect(['social_linkedin', 'social_instagram', 'social_x', 'social_facebook', 'social_youtube', 'social_tiktok'])
+                ->map(fn ($key) => $siteSettings->string($key))
+                ->filter()
+                ->values()
+                ->all();
+        @endphp
+        <x-json-ld :data="[
+            '@type' => 'ProfessionalService',
+            'name' => $siteSettings->translated('site_name') ?? __('site.brand.name'),
+            'description' => $siteSettings->translated('site_tagline'),
+            'url' => lroute('home'),
+            'logo' => asset('icon-512.png'),
+            'image' => asset('og-image.jpg'),
+            'telephone' => $siteSettings->string('contact_phone'),
+            'email' => $siteSettings->string('contact_email'),
+            'address' => $siteSettings->translated('contact_address'),
+            'areaServed' => ['@type' => 'Country', 'name' => 'Saudi Arabia'],
+            'sameAs' => $orgSameAs,
+        ]" />
+
         {{-- Favicons. sizes="any" on the .ico stops a browser that also
              sees the 32px PNG from downloading both. --}}
         <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">

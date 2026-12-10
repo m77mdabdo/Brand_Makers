@@ -28,6 +28,15 @@
                         </li>
                     @endforeach
                 </ul>
+
+                <x-json-ld :data="[
+                    '@type' => 'FAQPage',
+                    'mainEntity' => $faqs->map(fn ($faq) => [
+                        '@type' => 'Question',
+                        'name' => $faq->question,
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(strip_tags($faq->answer))],
+                    ])->values()->all(),
+                ]" />
             @endif
         </div>
     </section>

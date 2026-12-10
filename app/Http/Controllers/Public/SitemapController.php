@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\Article;
+use App\Models\Service;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +44,9 @@ class SitemapController extends Controller
         'contact' => ['priority' => '0.7', 'changefreq' => 'monthly'],
         'pages.about' => ['priority' => '0.7', 'changefreq' => 'monthly'],
         'pages.our-process' => ['priority' => '0.7', 'changefreq' => 'monthly'],
+        'pages.activities' => ['priority' => '0.7', 'changefreq' => 'monthly'],
+        'pages.why-saudi' => ['priority' => '0.7', 'changefreq' => 'monthly'],
+        'orders.track' => ['priority' => '0.4', 'changefreq' => 'yearly'],
         'articles.index' => ['priority' => '0.6', 'changefreq' => 'weekly'],
         'countries.index' => ['priority' => '0.5', 'changefreq' => 'monthly'],
         'faqs.index' => ['priority' => '0.5', 'changefreq' => 'monthly'],
@@ -66,6 +71,28 @@ class SitemapController extends Controller
                 'lastmod' => null,
                 'priority' => $meta['priority'],
                 'changefreq' => $meta['changefreq'],
+            ];
+        }
+
+        // Every service and every live article: the pages people search
+        // for by name. lastmod is the record's own update time.
+        foreach (Service::query()->active()->get(['id', 'slug', 'updated_at']) as $service) {
+            $entries[] = [
+                'ar' => route('services.show', $service),
+                'en' => route('services.show.en', $service),
+                'lastmod' => $service->updated_at?->toDateString(),
+                'priority' => '0.8',
+                'changefreq' => 'monthly',
+            ];
+        }
+
+        foreach (Article::query()->live()->get(['id', 'slug', 'updated_at', 'published_at']) as $article) {
+            $entries[] = [
+                'ar' => route('articles.show', $article),
+                'en' => route('articles.show.en', $article),
+                'lastmod' => $article->updated_at?->toDateString(),
+                'priority' => '0.6',
+                'changefreq' => 'monthly',
             ];
         }
 

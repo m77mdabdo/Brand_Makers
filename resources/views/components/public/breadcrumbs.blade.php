@@ -21,3 +21,15 @@
         @endforeach
     </ol>
 </nav>
+
+{{-- The same trail as BreadcrumbList structured data; the current page
+     (the last entry, which has no link) takes the request's own URL. --}}
+<x-json-ld :data="[
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => collect($items)->keys()->values()->map(fn ($label, $i) => [
+        '@type' => 'ListItem',
+        'position' => $i + 1,
+        'name' => $label,
+        'item' => array_values($items)[$i] ?? url()->current(),
+    ])->all(),
+]" />

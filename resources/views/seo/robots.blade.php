@@ -1,4 +1,4 @@
-# Creative Mark
+# {{ __('site.brand.name', [], 'en') }}
 
 User-agent: *
 Allow: /
@@ -19,4 +19,6 @@ Disallow: /profile
 Disallow: /_visitor
 
 # Generated from the routes that actually exist — see SitemapController.
-Sitemap: /sitemap.xml
+# Absolute, as the robots.txt standard requires; built from APP_URL so
+# it follows the domain the site is deployed on.
+Sitemap: {{ route('sitemap') }}
