@@ -14,7 +14,14 @@
              link. The routes are auth-gated regardless. --}}
         <meta name="robots" content="noindex, nofollow">
 
-        <title>{{ $title ?? __('dashboard.title') }} — {{ __('site.brand.name') }}</title>
+        {{-- Each screen names itself in the browser tab (Enquiries, Orders,
+             Bookings…) so an admin with several tabs open can tell them
+             apart; the section comes from the route name. --}}
+        @php
+            $tabSection = str_replace('-', '_', explode('.', (string) request()->route()?->getName())[1] ?? '');
+            $tabTitle = $title ?? (Lang::has('dashboard.resources.'.$tabSection) ? __('dashboard.resources.'.$tabSection) : __('dashboard.title'));
+        @endphp
+        <title>{{ $tabTitle }} — {{ __('site.brand.name') }}</title>
 
         <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
         <link rel="icon" type="image/png" href="{{ asset('favicon-32.png') }}" sizes="32x32">

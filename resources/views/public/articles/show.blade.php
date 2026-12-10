@@ -41,7 +41,7 @@
     </article>
 
     {{-- Approved comments, oldest first. --}}
-    <section id="comments" class="section scroll-mt-24 pt-0" aria-labelledby="comments-heading">
+    <section id="comments" class="section scroll-mt-24 pt-0" @if ($comments->isNotEmpty()) aria-labelledby="comments-heading" @endif>
         <div class="wrap max-w-3xl">
             <x-public.flash />
 

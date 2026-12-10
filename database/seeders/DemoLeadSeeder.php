@@ -102,7 +102,7 @@ class DemoLeadSeeder extends Seeder
                 'events' => [
                     ['type' => VisitorSession::TYPE_PAGEVIEW, 'url' => '/services', 'label' => null, 'ts' => $startedAt->toIso8601String(), 'duration_ms' => 42000],
                     ['type' => VisitorSession::TYPE_PAGEVIEW, 'url' => '/packages', 'label' => null, 'ts' => (clone $startedAt)->addMinutes(3)->toIso8601String(), 'duration_ms' => 96000],
-                    ['type' => VisitorSession::TYPE_ACTION, 'url' => '/booking', 'label' => 'form_submit', 'ts' => (clone $startedAt)->addMinutes(9)->toIso8601String(), 'duration_ms' => null],
+                    ['type' => VisitorSession::TYPE_ACTION, 'url' => '/book', 'label' => 'booking_submitted', 'ts' => (clone $startedAt)->addMinutes(9)->toIso8601String(), 'duration_ms' => null],
                 ],
                 'page_count' => 3,
                 'total_duration_seconds' => 660,
@@ -163,7 +163,7 @@ class DemoLeadSeeder extends Seeder
                 'type' => Lead::TYPE_BOOKING,
                 'source_platform' => 'instagram',
                 'campaign_id' => 'sample_meta_retargeting',
-                'landing_page_url' => '/booking',
+                'landing_page_url' => '/book',
                 'message' => 'بيانات عينة — حجز جلسة استشارة. '.DemoDataSeeder::SAMPLE_MARKER,
                 'conversions' => [
                     ['type' => 'meeting_booked', 'value' => null, 'days_ago' => 12],

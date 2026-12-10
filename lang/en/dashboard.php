@@ -134,6 +134,7 @@ return [
     ],
 
     'fields' => [
+        'phone' => 'Phone',
         'message' => 'Message',
         'type' => 'Type',
         'source_platform' => 'Source',
@@ -383,6 +384,8 @@ return [
         'latest_touch' => 'Latest touch',
         'no_attribution' => 'This visitor arrived with no campaign parameters.',
         'labels' => [
+            'booking_submitted' => 'Booked a consultation',
+            'estimate_submitted' => 'Sent a cost estimate',
             'contact_submitted' => 'Contact form submitted',
             'package_enquiry_submitted' => 'Package enquiry submitted',
             'comment_submitted' => 'Comment submitted',
@@ -453,7 +456,7 @@ return [
 
     'booking_availability' => [
         'title' => 'Booking availability',
-        'intro' => 'When the studio takes appointments. Times are :timezone.',
+        'intro' => 'The days and hours when consultations can be booked. Times are in :timezone.',
         'weekly' => 'Weekly hours',
         'weekly_help' => 'A day that is switched off keeps its hours, so reopening it does not mean retyping them.',
         'is_open' => 'Open',
