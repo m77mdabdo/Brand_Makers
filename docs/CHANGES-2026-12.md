@@ -5,7 +5,7 @@ dashboard. Each section names the problem, what changed, and the test that
 guards it. Screenshots were taken from the running app at 1366 px (laptop),
 768 px (tablet) and 390 px (phone).
 
-Test suite after the review: **1,443 passed, 1 skipped, 5,058 assertions**
+Test suite after the review: **1,449 passed, 1 skipped, 5,143 assertions**
 (`php artisan test`).
 
 ---
@@ -289,6 +289,54 @@ purpose added for screen readers only. axe now reports **0 violations** on 12
 key pages at laptop, tablet and phone widths (36 checks).
 
 **Tests.** `HomepageTest::test_the_language_switch_is_named_by_the_word_it_shows`
+
+---
+
+## 14. Every card on the home page leads somewhere
+
+**Problem.** The value, activity and "why Saudi" cards on the home page,
+the package cards and the order-tracker illustration were text only:
+clicking them did nothing.
+
+**Change.**
+
+| Card | Opens |
+|---|---|
+| End-to-end formation | All services |
+| 100% foreign ownership | Why Saudi Arabia, the foreign-ownership card |
+| Fast and transparent | Packages and prices |
+| Post-formation support | The post-formation services page |
+| Each activity (commercial, industrial, agricultural, services) | Its card on the Activities page |
+| Each reason to invest | Its card on the Why Saudi Arabia page |
+| A package (anywhere on the card) | The packages page with that package already chosen in the enquiry form |
+| Order-tracker illustration | The order-tracking page |
+
+The card a visitor arrives at is outlined, and every card on the Activities
+and Why Saudi pages now ends with links that go deeper: the matching service
+or article, the cost estimator, or booking (`app/Support/SectionLinks.php`).
+A service that is switched off or an article that is not live is left out,
+so no card can link to a missing page; all targets load in two queries.
+
+Also fixed on the way: on the packages page the enquiry form forgot which
+package was chosen after a failed submission (Alpine reset the select).
+
+**Checked.** In a real browser, Arabic and English: every card clicked,
+landing page and section confirmed, every follow-up link loaded (134 checks,
+0 failures); axe 0 violations on the landing pages at laptop and phone.
+
+**Tests.** `tests/Feature/Public/ClickableCardsTest.php`
+
+| Home: value cards | Home: activity cards (hover) |
+|---|---|
+| <img src="screenshots/cards-values-laptop.jpg" alt="Value cards with Learn more links"> | <img src="screenshots/cards-activities-laptop.jpg" alt="Activity cards, one hovered"> |
+
+| Activities page, arrived at «Commercial» | Why Saudi page, arrived at «Foreign ownership» |
+|---|---|
+| <img src="screenshots/landing-activities-laptop.jpg" alt="Activities page with the commercial card outlined and its links"> | <img src="screenshots/landing-why-saudi-laptop.jpg" alt="Why Saudi page with the foreign ownership card outlined"> |
+
+| Phone: Activities | Phone: Why Saudi |
+|---|---|
+| <img src="screenshots/landing-activities-phone.jpg" alt="Activities page on a phone" width="300"> | <img src="screenshots/landing-why-saudi-phone.jpg" alt="Why Saudi page on a phone" width="300"> |
 
 ---
 

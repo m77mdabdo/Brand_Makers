@@ -35,11 +35,24 @@
                 <h2>{{ __('site.values.title') }}</h2>
             </div>
 
+            {{-- Each promise opens the page that backs it up, in the same
+                 order as the four items in lang/*/site.php values.items. --}}
+            @php
+                $valueLinks = [
+                    lroute('services.index'),
+                    lroute('pages.why-saudi').'#foreign-ownership',
+                    lroute('packages.index'),
+                    lroute('services.show', 'post-formation-services'),
+                ];
+            @endphp
             <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach (__('site.values.items') as $value)
-                    <li class="rounded-2xl border border-line bg-white p-6">
-                        <h3 class="text-lg font-black text-ink">{{ $value['title'] }}</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-muted-ink">{{ $value['body'] }}</p>
+                @foreach (__('site.values.items') as $i => $value)
+                    <li>
+                        <a href="{{ $valueLinks[$i] ?? lroute('services.index') }}" class="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 transition-colors hover:border-petrol focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol">
+                            <h3 class="text-lg font-black text-ink">{{ $value['title'] }}</h3>
+                            <p class="mt-2 flex-1 text-sm leading-relaxed text-muted-ink">{{ $value['body'] }}</p>
+                            <span class="mt-4 text-sm font-bold text-orange-ink group-hover:underline">{{ __('site.section_links.learn_more') }}</span>
+                        </a>
                     </li>
                 @endforeach
             </ul>
@@ -62,12 +75,15 @@
 
                 <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($activities as $activity)
-                        <li class="flex h-full flex-col rounded-2xl border border-line bg-white p-6">
-                            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cream text-petrol" aria-hidden="true">
-                                <x-public.service-icon :name="$activity->icon" />
-                            </span>
-                            <h3 class="mt-4 text-lg font-black text-ink">{{ $activity->title }}</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-muted-ink">{{ $activity->description }}</p>
+                        <li>
+                            <a href="{{ lroute('pages.activities') }}#{{ $activity->key }}" class="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 transition-colors hover:border-petrol focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol">
+                                <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cream text-petrol transition-colors group-hover:bg-petrol group-hover:text-white" aria-hidden="true">
+                                    <x-public.service-icon :name="$activity->icon" />
+                                </span>
+                                <h3 class="mt-4 text-lg font-black text-ink">{{ $activity->title }}</h3>
+                                <p class="mt-2 flex-1 text-sm leading-relaxed text-muted-ink">{{ $activity->description }}</p>
+                                <span class="mt-4 text-sm font-bold text-orange-ink group-hover:underline">{{ __('site.section_links.learn_more') }}</span>
+                            </a>
                         </li>
                     @endforeach
                 </ul>
@@ -242,10 +258,17 @@
                                 @endforeach
                             </ul>
 
+                            {{-- The whole card chooses the package: a cover link
+                                 under the button, out of the tab order (the
+                                 button below is the accessible one). Not a
+                                 stretched ::after on the button — .btn moves
+                                 on press, which shrinks the overlay mid-click. --}}
+                            <a href="{{ lroute('packages.index', ['package' => $package->id]) }}#package-enquiry" class="absolute inset-0 rounded-[1.5rem]" tabindex="-1" aria-hidden="true"></a>
+
                             <a
-                                href="{{ lroute('packages.index') }}#package-enquiry"
+                                href="{{ lroute('packages.index', ['package' => $package->id]) }}#package-enquiry"
                                 @class([
-                                    'btn mt-6 w-full',
+                                    'btn relative z-10 mt-6 w-full',
                                     'btn-white btn-on-dark' => $package->is_popular,
                                     'btn-ghost-dark' => ! $package->is_popular,
                                 ])
@@ -292,6 +315,7 @@
                      mistaken for real, and the caption says what it is —
                      a mocked-up progress bar presented as live data would
                      be a fabricated record. --}}
+                <a href="{{ lroute('orders.track') }}" class="block rounded-3xl transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(10,37,52,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol" aria-label="{{ __('site.home_tracker.cta') }}">
                 <figure class="rounded-3xl border border-line bg-white p-7">
                     <div class="flex items-center justify-between gap-3">
                         <b class="font-extrabold" dir="ltr">{{ __('site.home_tracker.sample_reference') }}</b>
@@ -316,6 +340,7 @@
 
                     <figcaption class="mt-5 text-sm text-muted-ink">{{ __('site.home_tracker.sample_note') }}</figcaption>
                 </figure>
+                </a>
             </div>
         </div>
     </section>
@@ -344,9 +369,12 @@
 
                     <ul class="grid gap-5 sm:grid-cols-2">
                         @foreach ($whySaudi as $reason)
-                            <li class="rounded-2xl border border-line bg-cream-2/40 p-6">
-                                <h3 class="text-base font-black text-ink">{{ $reason->title }}</h3>
-                                <p class="mt-2 text-sm leading-relaxed text-muted-ink">{{ $reason->description }}</p>
+                            <li>
+                                <a href="{{ lroute('pages.why-saudi') }}#{{ $reason->key }}" class="group flex h-full flex-col rounded-2xl border border-line bg-cream-2/40 p-6 transition-colors hover:border-petrol hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol">
+                                    <h3 class="text-base font-black text-ink">{{ $reason->title }}</h3>
+                                    <p class="mt-2 flex-1 text-sm leading-relaxed text-muted-ink">{{ $reason->description }}</p>
+                                    <span class="mt-3 text-sm font-bold text-orange-ink group-hover:underline">{{ __('site.section_links.learn_more') }}</span>
+                                </a>
                             </li>
                         @endforeach
                     </ul>

@@ -382,7 +382,7 @@ docs/                      # data-layer reference, deployment guide, screenshots
 
 | Check | Result |
 |---|---|
-| Automated tests | **1,443** passing · **5,058** assertions |
+| Automated tests | **1,449** passing · **5,143** assertions |
 | Databases | Green on **SQLite** (in-memory) and **MySQL 8** |
 | Route sweep | Every public and dashboard GET route renders in **both languages**, and no dashboard page leaks to a non-admin |
 | Booking race | Concurrent requests for the last seat in a slot: exactly one wins |

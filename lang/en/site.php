@@ -72,6 +72,14 @@ return [
 
     // The four value props under the hero. Fixed copy rather than
     // database content, on the same rule as the hero itself.
+    // Labels for the "go deeper" links under content cards (SectionLinks).
+    'section_links' => [
+        'learn_more' => 'Learn more',
+        'estimator' => 'Estimate the cost',
+        'packages' => ['index' => 'Packages and prices'],
+        'booking' => 'Book a consultation',
+    ],
+
     'values' => [
         'eyebrow' => 'Why us',
         'title' => 'Formation whose steps and cost you know from the start',

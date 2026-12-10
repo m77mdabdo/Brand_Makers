@@ -5,7 +5,10 @@
         :lead="__('site.packages.lead')"
     />
 
-    <section class="section" x-data="{ selected: '' }">
+    {{-- Starts on the package from a failed submission, or from
+         ?package= when a card on another page sent the visitor here;
+         x-model would otherwise reset the select to empty. --}}
+    <section class="section" x-data="{ selected: @js((string) old('package_id', request()->integer('package') ?: '')) }">
         <div class="wrap">
             @if ($packages->isEmpty())
                 <p class="text-center text-muted-ink">{{ __('site.packages.empty') }}</p>
@@ -186,7 +189,7 @@
                                 >
                                     <option value="">{{ __('site.packages.choose') }}</option>
                                     @foreach ($packages as $package)
-                                        <option value="{{ $package->id }}" @selected(old('package_id') == $package->id)>{{ $package->name }}</option>
+                                        <option value="{{ $package->id }}" @selected(old('package_id', request()->integer('package')) == $package->id)>{{ $package->name }}</option>
                                     @endforeach
                                 </select>
                                 <x-input-error :messages="$errors->get('package_id')" class="mt-1" />

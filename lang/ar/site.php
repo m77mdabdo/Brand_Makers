@@ -78,6 +78,14 @@ return [
 
     // القيَم الأربع أسفل الغلاف. نصّ ثابت لا محتوى قاعدة بيانات، على نفس
     // قاعدة الغلاف نفسه.
+    // Labels for the "go deeper" links under content cards (SectionLinks).
+    'section_links' => [
+        'learn_more' => 'اعرف أكثر',
+        'estimator' => 'احسب تكلفة التأسيس',
+        'packages' => ['index' => 'الباقات والأسعار'],
+        'booking' => 'احجز استشارة',
+    ],
+
     'values' => [
         'eyebrow' => 'لماذا نحن',
         'title' => 'تأسيس تعرف خطواته وتكلفته من البداية',
