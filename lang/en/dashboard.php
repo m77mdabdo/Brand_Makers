@@ -645,4 +645,7 @@ return [
         'item_count' => ':active active of :total',
         'confirm_delete' => 'Only the group heading is deleted. Its items are kept and will keep appearing in the estimator under their raw identifier until you move them to another group. Continue?',
     ],
+    'profile' => [
+        'last_admin' => 'This is the only admin account, so it cannot be deleted. Add another admin first.',
+    ],
 ];

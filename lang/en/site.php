@@ -190,6 +190,7 @@ return [
         'server_error' => ['title' => 'Something went wrong', 'message' => 'The problem is on our side and has been logged. Please try again shortly.'],
         'forbidden' => ['title' => 'You do not have access', 'message' => 'This area is for staff only.'],
         'expired' => ['title' => 'Your session expired', 'message' => 'Refresh the page and try again.'],
+        'method_not_allowed' => ['title' => 'This link cannot be opened directly', 'message' => 'This address is only used by a form. Go back to the previous page and try again.'],
         'maintenance' => ['title' => 'Down for maintenance', 'message' => 'We are making a quick update and will be back in a few minutes.'],
     ],
 

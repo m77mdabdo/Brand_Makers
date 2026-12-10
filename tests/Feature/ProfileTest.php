@@ -96,4 +96,27 @@ class ProfileTest extends TestCase
 
         $this->assertNotNull($user->fresh());
     }
+
+    public function test_the_only_admin_cannot_delete_their_own_account(): void
+    {
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->delete('/profile', ['password' => 'password'])
+            ->assertSessionHasErrorsIn('userDeletion', 'password')
+            ->assertRedirect(route('profile.edit'));
+
+        $this->assertNotNull($admin->fresh());
+        $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_an_admin_can_leave_once_another_admin_exists(): void
+    {
+        User::factory()->admin()->create();
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)->delete('/profile', ['password' => 'password'])->assertRedirect('/');
+
+        $this->assertNull($admin->fresh());
+    }
 }

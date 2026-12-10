@@ -75,6 +75,18 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // A URL that matches no route never reaches the locale middleware,
+        // so /en/anything-missing would render its error page in Arabic.
+        // Pick the language from the path before the error view renders;
+        // returning null hands rendering back to the default handler.
+        $exceptions->render(function (Throwable $e, Request $request) {
+            if ($request->is('en') || $request->is('en/*')) {
+                app()->setLocale('en');
+            }
+
+            return null;
+        });
+
         // Exception responses (a 404, an auth redirect) are rendered by the
         // handler and never bubble back out through the middleware stack,
         // so without this they would ship with no security headers at all.

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -47,6 +48,14 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+
+        // The only admin deleting themself would leave a dashboard nobody
+        // can sign in to, recoverable only from the database. Another
+        // admin has to exist first.
+        if ($user->is_admin && User::query()->where('is_admin', true)->count() <= 1) {
+            return Redirect::route('profile.edit')
+                ->withErrors(['password' => __('dashboard.profile.last_admin')], 'userDeletion');
+        }
 
         Auth::logout();
 
