@@ -74,6 +74,8 @@ class TranslateContentToEnglish extends Command
      *
      * @var array<string, string>
      */
+    public const COST_ANSWER_EN = 'Our package prices are published and kept current on the <a href="/en/packages">packages page</a>; government fees and any additional services your activity requires are added to them. Use the <a href="/en/cost-estimator">cost estimator</a> for an initial figure; the precise quote follows the consultation.';
+
     private array $translations = [
         // -------------------------------------------------------------
         // ServiceSeeder
@@ -259,7 +261,7 @@ class TranslateContentToEnglish extends Command
         'التأسيس يعطيك كياناً جديداً بلا التزامات سابقة، لكن كل ترخيص فيه يبدأ من الصفر. والاستحواذ ينقل إليك كياناً قائماً بسجله وتاريخه — وبالتزاماته أيضاً، ولذلك تسبق مراجعةُ وضعه النظامي والمالي أي توقيع. الأنسب لك يُحسم بعد معرفة نشاطك المستهدف.' => 'Formation gives you a new entity with no prior liabilities, but every licence starts from zero. Acquisition transfers an existing entity to you with its registration and its history — and its liabilities too, which is why a review of its legal and financial standing precedes any signature. Which suits you is settled once we know your target activity.',
 
         'كم تكلفة التأسيس؟' => 'How much does formation cost?',
-        'باقاتنا معلنة: الباقة الأساسية ١٣٬٠٠٠ ريال، والمتكاملة ٢٢٬٠٠٠ ريال، والشاملة ٣٠٬٠٠٠ ريال. تضاف إليها الرسوم الحكومية وأي خدمات إضافية يحتاجها نشاطك. استخدم حاسبة التكلفة لتقدير مبدئي، ويصلك العرض الدقيق بعد الاستشارة.' => 'Our packages are published: the Basic Package at SAR 13,000, the Integrated at SAR 22,000 and the Comprehensive at SAR 30,000. Government fees and any additional services your activity requires are added to these. Use the cost estimator for an initial figure; the precise quote follows the consultation.',
+        'أسعار باقاتنا معلنة ومحدّثة في <a href="/packages">صفحة الباقات</a>، وتضاف إليها الرسوم الحكومية وأي خدمات إضافية يحتاجها نشاطك. استخدم <a href="/cost-estimator">حاسبة التكلفة</a> لتقدير مبدئي، ويصلك العرض الدقيق بعد الاستشارة.' => self::COST_ANSWER_EN,
 
         'ما المستندات المطلوبة للبدء؟' => 'What documents are needed to start?',
         'في الحالة المعتادة: هويات أو جوازات الشركاء، والنشاط المستهدف، وثلاثة أسماء تجارية مقترحة، ورأس المال ونسب الملكية. أما المستثمر الأجنبي فتُطلب منه إضافةً إلى ذلك مستندات الشركة الأم مصدّقة وقوائمها المالية. نرسل لك القائمة الدقيقة بعد الاستشارة، لأنها تختلف بحسب النشاط.' => 'In the usual case: the partners\' ID cards or passports, the target activity, three proposed trade names, and the capital and ownership split. A foreign investor is additionally asked for the parent company\'s attested documents and its financial statements. We send you the precise list after the consultation, because it varies by activity.',

@@ -201,15 +201,30 @@ class PageContentSeeder extends Seeder
 
     private function seedTerms(): void
     {
-        $this->seedPage('terms-and-conditions', [
+        $this->seedPage('terms-and-conditions', self::termsContent());
+    }
+
+    /**
+     * The Terms page as seeded. Public so the content migration that
+     * refreshes an untouched copy on a live site uses this exact text.
+     *
+     * @return array<string, mixed>
+     */
+    public static function termsContent(): array
+    {
+        return [
             'title' => ['ar' => 'الشروط والأحكام', 'en' => 'Terms & Conditions'],
             'body' => [
                 'ar' => '<h2>نطاق هذه الشروط</h2>'
-                    .'<p>تنظّم هذه الشروط استخدامك لهذا الموقع. أما تفاصيل أي مشروع — النطاق والمخرجات والجدول الزمني والتكلفة وشروط الدفع — فتُحدَّد في عرض سعر منفصل يُعتمد كتابةً قبل بدء العمل، وهو المرجع عند أي اختلاف.</p>'
+                    .'<p>تنظّم هذه الشروط استخدامك لهذا الموقع. أما تفاصيل أي خدمة — نطاقها والمستندات المطلوبة والمدة المتوقعة والتكلفة وشروط الدفع — فتُحدَّد في عرض سعر منفصل يُعتمد كتابةً قبل بدء العمل، وهو المرجع عند أي اختلاف.</p>'
                     .'<h2>المحتوى المعروض</h2>'
                     .'<p>الأسعار والتقديرات المعروضة على الموقع، بما فيها نتائج حاسبة التكلفة، إرشادية وتقريبية ولا تُعد عرضاً ملزماً. العرض الملزم هو ما يصلك كتابةً بعد جلسة الاستشارة.</p>'
+                    .'<h2>الرسوم الحكومية وقرارات الجهات</h2>'
+                    .'<p>أتعابنا منفصلة عن الرسوم الحكومية، ما لم ينص عرض السعر على غير ذلك. نحن نُعِدّ الطلبات ونتابعها حتى تصدر، أما قبولها ومدد إصدارها فتعود إلى الجهات المختصة.</p>'
+                    .'<h2>مستنداتك وبياناتك</h2>'
+                    .'<p>تعتمد إجراءات التأسيس على صحة المستندات والبيانات التي تقدّمها واكتمالها. والوثائق التي تصدر باسمك — كالسجل التجاري والتراخيص وعقد التأسيس — ملكك، ونسلّمك نسخها فور صدورها.</p>'
                     .'<h2>الملكية الفكرية</h2>'
-                    .'<p>محتوى هذا الموقع وتصاميمه مملوكة لنا. أما مخرجات أي مشروع فتنتقل ملكيتها الكاملة إلى العميل بعد سداد كامل المستحقات، ما لم يُتفق على غير ذلك كتابةً.</p>'
+                    .'<p>محتوى هذا الموقع ونصوصه وتصاميمه مملوكة لنا، ولا يجوز نسخها أو إعادة نشرها دون إذن كتابي.</p>'
                     .'<h2>الحجوزات</h2>'
                     .'<p>حجز جلسة الاستشارة لا يُعد تأكيداً حتى نؤكده لك. نحتفظ بحق إعادة جدولة أي جلسة مع إشعارك في أقرب وقت ممكن.</p>'
                     .'<h2>حدود المسؤولية</h2>'
@@ -217,11 +232,15 @@ class PageContentSeeder extends Seeder
                     .'<h2>التعديلات</h2>'
                     .'<p>قد نحدّث هذه الشروط من وقت لآخر، ويسري التحديث من تاريخ نشره على هذه الصفحة.</p>',
                 'en' => '<h2>Scope of these terms</h2>'
-                    .'<p>These terms govern your use of this website. The details of any project — scope, deliverables, timeline, cost and payment terms — are set out in a separate proposal agreed in writing before work begins, and that proposal governs in the event of any conflict.</p>'
+                    .'<p>These terms govern your use of this website. The details of any service — its scope, the documents required, the expected duration, cost and payment terms — are set out in a separate proposal agreed in writing before work begins, and that proposal governs in the event of any conflict.</p>'
                     .'<h2>Content on this site</h2>'
                     .'<p>Prices and estimates shown on this site, including the output of the cost estimator, are indicative and approximate and do not constitute a binding offer. The binding offer is the written proposal you receive after a consultation.</p>'
+                    .'<h2>Government fees and authority decisions</h2>'
+                    .'<p>Our fees are separate from government fees unless the proposal says otherwise. We prepare and follow every application until it is issued; approval and issuing times rest with the competent authorities.</p>'
+                    .'<h2>Your documents and information</h2>'
+                    .'<p>Formation depends on the documents and information you provide being accurate and complete. Documents issued in your name — the commercial registration, licences and articles of association — are yours, and we hand you copies as soon as they are issued.</p>'
                     .'<h2>Intellectual property</h2>'
-                    .'<p>The content and design of this site belong to us. Ownership of project deliverables transfers in full to the client once all fees are paid, unless agreed otherwise in writing.</p>'
+                    .'<p>The content, text and design of this site belong to us and may not be copied or republished without written permission.</p>'
                     .'<h2>Bookings</h2>'
                     .'<p>A consultation booking is not confirmed until we confirm it to you. We reserve the right to reschedule a session, giving you as much notice as we can.</p>'
                     .'<h2>Limitation of liability</h2>'
@@ -231,10 +250,10 @@ class PageContentSeeder extends Seeder
             ],
             'meta_title' => ['ar' => 'الشروط والأحكام — صنّاع العلامات التجارية', 'en' => 'Terms & Conditions — Creative Mark'],
             'meta_description' => [
-                'ar' => 'شروط استخدام الموقع، والملكية الفكرية، والحجوزات، وحدود المسؤولية.',
-                'en' => 'Terms of use for this site, intellectual property, bookings and limitation of liability.',
+                'ar' => 'شروط استخدام الموقع، والرسوم الحكومية، ومستنداتك، والحجوزات، وحدود المسؤولية.',
+                'en' => 'Terms of use for this site, government fees, your documents, bookings and limitation of liability.',
             ],
-        ]);
+        ];
     }
 
     /**
