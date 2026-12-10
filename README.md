@@ -382,7 +382,7 @@ docs/                      # data-layer reference, deployment guide, screenshots
 
 | Check | Result |
 |---|---|
-| Automated tests | **1,366** passing · **4,343** assertions · ~49 s |
+| Automated tests | **1,440** passing · **5,030** assertions |
 | Databases | Green on **SQLite** (in-memory) and **MySQL 8** |
 | Route sweep | Every public and dashboard GET route renders in **both languages**, and no dashboard page leaks to a non-admin |
 | Booking race | Concurrent requests for the last seat in a slot: exactly one wins |
@@ -512,6 +512,16 @@ timeline
 
 ---
 
+## 🛠️ December 2026 review
+
+A full pass over the public site and the dashboard: framework messages in Arabic, broken calls to action, field errors that never showed, proxy trust, SEO, account privacy, dashboard wording, legal content, and a licensed photo and video set that works from phone to laptop. Every change, with a screenshot, is in **[docs/CHANGES-2026-12.md](docs/CHANGES-2026-12.md)**.
+
+| Laptop | Tablet | Phone |
+|---|---|---|
+| <img src="docs/screenshots/home-why-saudi-laptop.jpg" alt="Why Saudi section on a laptop"> | <img src="docs/screenshots/home-why-saudi-tablet.jpg" alt="Why Saudi section on a tablet"> | <img src="docs/screenshots/home-why-saudi-phone.jpg" alt="Why Saudi section on a phone"> |
+
+---
+
 ## 🗺️ Roadmap
 
 ### ✅ Delivered
@@ -554,6 +564,8 @@ Stated plainly so nobody builds on an assumption:
 |---|---|
 | [docs/data-layer.md](docs/data-layer.md) | Every table and model, guarded columns, tracking codes, IP anonymisation, morph map, rollback safety, production vs demo seeding |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Production deployment to Hostinger, end to end |
+| [docs/CHANGES-2026-12.md](docs/CHANGES-2026-12.md) | The December 2026 review: every fix and addition, each with a screenshot |
+| [docs/media-credits.md](docs/media-credits.md) | Source and photographer of every shipped photo and video |
 | [docs/screenshots/](docs/screenshots/) | Every screenshot used in this README |
 
 ---
