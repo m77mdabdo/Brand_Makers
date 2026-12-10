@@ -1,6 +1,8 @@
 @props([
     'video' => null,
     'poster' => null,
+    // A film from public/videos/hero (see hero-film). Wins over :video.
+    'film' => null,
 ])
 
 @php
@@ -44,10 +46,44 @@
     data-hero
     class="relative flex min-h-[88vh] min-h-[88svh] items-center overflow-hidden bg-petrol-deep text-white"
 >
-    <x-public.hero-backdrop :video="$video" :poster="$poster" />
+    @if ($film)
+        <x-public.hero-film :name="$film" />
+    @else
+        <x-public.hero-backdrop :video="$video" :poster="$poster" />
+    @endif
+
+    {{--
+        Readability overlay.
+
+        Sits ABOVE the backdrop and below the content, and is applied whether
+        the background is the generated sky or a video — which is what
+        guarantees the headline keeps its contrast when real footage (whose
+        brightness nobody controls) is dropped in later.
+
+        Measured: the hero copy is #E0E9EF and the darkest text tone is #CBD9E1;
+        against the overlaid petrol these are 10.89:1 and 9.28:1 respectively,
+        both far clear of AA.
+    --}}
+    @if ($film)
+        {{-- Photographs can be bright (Jeddah's white mosque, a pink
+             sky), so the film gets a light wash with a darker pool behind
+             the copy: the edges stay vivid, the words stay readable.
+             Measured over 40 frames of the film, against the brightest
+             0.5% of pixels behind each line: headline 5.6:1 or better,
+             lead text 5.5:1 or better (phone, tablet, laptop). --}}
+        <div
+            class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_50%_at_50%_52%,rgba(8,30,43,0.66)_0%,rgba(8,30,43,0.4)_60%,rgba(8,30,43,0)_100%),linear-gradient(180deg,rgba(8,30,43,0.2)_0%,rgba(8,30,43,0.28)_45%,rgba(8,30,43,0.72)_100%)]"
+            aria-hidden="true"
+        ></div>
+    @else
+        <div
+            class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,30,43,0.62)_0%,rgba(8,30,43,0.42)_40%,rgba(8,30,43,0.78)_100%)]"
+            aria-hidden="true"
+        ></div>
+    @endif
 
     <div class="wrap relative z-10 py-20 text-center">
-        <p class="sr-only">{{ __('site.hero.background_label') }}</p>
+        <p class="sr-only">{{ $film ? __('site.hero.film.label') : __('site.hero.background_label') }}</p>
 
         <span class="eyebrow eyebrow-dark">{{ __('site.hero.eyebrow') }}</span>
 

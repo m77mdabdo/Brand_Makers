@@ -92,9 +92,9 @@
                             <button
                                 type="submit"
                                 class="inline-flex min-h-[44px] items-center rounded-lg border border-line px-3 text-sm font-bold text-petrol transition hover:border-petrol hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol"
-                                aria-label="{{ __('dashboard.topbar.switch_language_label') }}"
                             >
-                                {{ app()->getLocale() === 'ar' ? __('dashboard.topbar.switch_to_english') : __('dashboard.topbar.switch_to_arabic') }}
+                                <span class="sr-only">{{ __('dashboard.topbar.switch_language_label') }}: </span>
+                                <span lang="{{ app()->getLocale() === 'ar' ? 'en' : 'ar' }}">{{ app()->getLocale() === 'ar' ? __('dashboard.topbar.switch_to_english') : __('dashboard.topbar.switch_to_arabic') }}</span>
                             </button>
                         </form>
 

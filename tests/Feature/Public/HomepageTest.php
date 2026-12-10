@@ -230,7 +230,9 @@ class HomepageTest extends TestCase
     {
         $this->seed();
 
-        $response = $this->get('/');
+        // The generated sky is the hero's fallback when no film is set
+        // (the home page itself plays the Kingdom film).
+        $response = $this->blade('<x-public.hero />');
 
         $response->assertSee('data-hero', false);
         $response->assertSee('data-hero-particles', false);
@@ -252,8 +254,8 @@ class HomepageTest extends TestCase
         // Seeded, not random-per-request: an unstable skyline would differ
         // between the two locales' renders of the same page and defeat
         // HTTP caching for no benefit.
-        $first = $this->get('/')->getContent();
-        $second = $this->get('/')->getContent();
+        $first = (string) $this->blade('<x-public.hero />');
+        $second = (string) $this->blade('<x-public.hero />');
 
         // \s+ rather than a literal space: Blade renders each attribute
         // on its own line, so a single-space pattern matches nothing.
@@ -271,7 +273,7 @@ class HomepageTest extends TestCase
         $this->seed();
 
         // The generated sky by default...
-        $this->get('/')->assertSee('data-hero-particles', false);
+        $this->blade('<x-public.hero />')->assertSee('data-hero-particles', false);
 
         // ...and a video when one is supplied, with the SAME hero box and
         // the SAME readability overlay around it. This is the property
@@ -484,5 +486,19 @@ class HomepageTest extends TestCase
         // than a homepage anchor; each locale stays inside its own tree.
         $this->get('/')->assertSee('href="'.route('packages.index').'"', false);
         $this->get('/en')->assertSee('href="'.route('packages.index.en').'"', false);
+    }
+
+    public function test_the_language_switch_is_named_by_the_word_it_shows(): void
+    {
+        $this->seed();
+
+        // WCAG 2.5.3: an aria-label replacing "English" would stop voice
+        // control users from saying what they see.
+        $html = $this->get('/')->getContent();
+        preg_match('/<a[^>]*hreflang="en"[^>]*rel="alternate"[^>]*>(.*?)<\/a>/s', $html, $m);
+
+        $this->assertNotEmpty($m);
+        $this->assertStringNotContainsString('aria-label', $m[0]);
+        $this->assertStringContainsString('<span lang="en">English</span>', $m[1]);
     }
 }

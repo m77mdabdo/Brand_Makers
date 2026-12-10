@@ -11,9 +11,9 @@
     demo-only data.
 --}}
 <x-layouts.public :seo-title="$seoTitle" :seo-description="$seoDescription">
-    {{-- The hero is swappable to real footage with no layout change:
-         <x-public.hero :video="asset('video/riyadh-dusk.mp4')" /> --}}
-    <x-public.hero />
+    {{-- A short film across the Kingdom behind the headline; without
+         `film` the hero falls back to its generated dusk skyline. --}}
+    <x-public.hero film="kingdom" />
 
     {{-- Trust marquee. Pulls the real service names, so it can never
          advertise something the catalogue does not offer. --}}

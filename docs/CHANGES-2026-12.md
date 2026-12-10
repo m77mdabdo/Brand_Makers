@@ -5,7 +5,7 @@ dashboard. Each section names the problem, what changed, and the test that
 guards it. Screenshots were taken from the running app at 1366 px (laptop),
 768 px (tablet) and 390 px (phone).
 
-Test suite after the review: **1,440 passed, 1 skipped, 5,030 assertions**
+Test suite after the review: **1,443 passed, 1 skipped, 5,058 assertions**
 (`php artisan test`).
 
 ---
@@ -237,6 +237,58 @@ service/article/page has a photo, the component output, the home page video.
 | Laptop | Tablet | Phone |
 |---|---|---|
 | <img src="screenshots/en-home-laptop.jpg" alt="English home, laptop"> | <img src="screenshots/en-home-tablet.jpg" alt="English home, tablet"> | <img src="screenshots/en-home-phone.jpg" alt="English home, phone"> |
+
+---
+
+## 12. Home hero: a film across the Kingdom
+
+**Change.** The hero now plays a 20-second film behind the headline, from
+heritage to the future: Najdi heritage, AlUla's Elephant Rock, the Edge of
+the World, Al-Rahma mosque on the Jeddah sea, and the Kingdom Centre under a
+pink sky. Each scene has a slow camera move, the scenes crossfade, and the
+end flows back into the start, so the loop never jumps. The name of the
+place on screen shows in the corner and changes with each scene.
+
+- Phones and upright tablets get their own tall cut (720x1280, 1.2 MB),
+  framed for each subject; large screens get 1080p (2.3 MB); the rest 720p
+  (2.1 MB).
+- A still poster paints first (31 KB, 14 KB on phones). The video downloads
+  only when the hero is on screen, stops when it scrolls away or the tab is
+  hidden, and never plays for visitors who ask for reduced motion: they keep
+  the poster.
+- A pause button, and the hero is described once for screen readers.
+- Readability measured, not guessed: across 40 frames of the film, against
+  the brightest 0.5% of pixels behind each line, the headline holds 5.6:1 or
+  better and the paragraph 5.5:1 or better on phone, tablet and laptop
+  (WCAG AA needs 4.5:1).
+- None of the five photos is used on Creative Mark or Bawabat Tasees.
+  Credits: [media-credits.md](media-credits.md).
+
+**Tests.** `ShippedMediaTest`: files exist, the three encodings and their
+screen rules, no autoplay attribute, reduced-motion check, poster, pause
+button, place names in both languages.
+
+The five scenes as they appear on a laptop:
+
+<img src="screenshots/hero-film-scenes.jpg" alt="The five scenes of the hero film on a laptop" width="100%">
+
+| Laptop | Tablet | Phone |
+|---|---|---|
+| <img src="screenshots/hero-film-laptop.jpg" alt="Hero film, laptop"> | <img src="screenshots/hero-film-tablet.jpg" alt="Hero film, tablet"> | <img src="screenshots/hero-film-phone.jpg" alt="Hero film, phone"> |
+
+---
+
+## 13. Language button named by what it shows
+
+**Problem.** The site and dashboard language buttons show "English" (or
+«العربية») but told screen readers "Change language", so a voice-control user
+saying "English" could not press it (WCAG 2.5.3, found by axe).
+
+**Change.** The visible word is now part of the button's name, with the
+purpose added for screen readers only. axe now reports **0 violations** on 12
+key pages at laptop, tablet and phone widths (36 checks).
+
+**Tests.** `HomepageTest::test_the_language_switch_is_named_by_the_word_it_shows`
 
 ---
 

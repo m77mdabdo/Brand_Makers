@@ -32,3 +32,18 @@ Files live in `public/images/<group>/<key>-<width>.webp` (480, 800, 1200,
 
 Uploading a cover image for a service or article in the dashboard
 replaces the shipped photo for that item.
+
+## Home hero film
+
+`public/videos/hero/kingdom-*.mp4` is a 20-second seamless loop made from
+five Unsplash photos: slow camera moves, 1-second crossfades and a light
+colour grade, rendered at 1920x1080, 1280x720 and 720x1280 (phones held
+upright). The posters are the first frame of each.
+
+| Scene | Source | Photographer |
+| --- | --- | --- |
+| Najdi heritage | Unsplash WE48Axj9gnM | Ameer Albahouth |
+| AlUla, Elephant Rock | Unsplash 0nKLqQFGq2s | Hatem Boukhit |
+| Edge of the World | Unsplash F2aCDaQqYDo | Zhifei Zhou |
+| Jeddah, Al-Rahma mosque | Unsplash _ABfNIGGsZk | mohammed alorabi |
+| Riyadh, Kingdom Centre | Unsplash f5ZB0LHwi0s | Hala AlGhanim |

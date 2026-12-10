@@ -43,6 +43,16 @@ return [
             'satisfaction' => 'client satisfaction',
         ],
         'background_label' => 'Decorative background: a city skyline at dusk',
+        'film' => [
+            'label' => 'Background: a short film across the Kingdom, from Najdi heritage to AlUla, the Edge of the World, Jeddah and Riyadh',
+            'places' => [
+                'heritage' => 'Najdi heritage',
+                'alula' => 'AlUla',
+                'edge' => 'Edge of the World',
+                'jeddah' => 'Jeddah',
+                'riyadh' => 'Riyadh',
+            ],
+        ],
     ],
 
     // The cookie banner. Both buttons are real answers: declining stores

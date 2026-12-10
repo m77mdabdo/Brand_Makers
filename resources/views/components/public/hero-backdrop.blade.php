@@ -231,20 +231,3 @@
         </div>
     @endif
 </div>
-
-{{--
-    Readability overlay.
-
-    Sits ABOVE the backdrop and below the content, and is applied whether
-    the background is the generated sky or a video — which is what
-    guarantees the headline keeps its contrast when real footage (whose
-    brightness nobody controls) is dropped in later.
-
-    Measured: the hero copy is #E0E9EF and the darkest text tone is #CBD9E1;
-    against the overlaid petrol these are 10.89:1 and 9.28:1 respectively,
-    both far clear of AA.
---}}
-<div
-    class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,30,43,0.62)_0%,rgba(8,30,43,0.42)_40%,rgba(8,30,43,0.78)_100%)]"
-    aria-hidden="true"
-></div>

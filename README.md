@@ -382,7 +382,7 @@ docs/                      # data-layer reference, deployment guide, screenshots
 
 | Check | Result |
 |---|---|
-| Automated tests | **1,440** passing · **5,030** assertions |
+| Automated tests | **1,443** passing · **5,058** assertions |
 | Databases | Green on **SQLite** (in-memory) and **MySQL 8** |
 | Route sweep | Every public and dashboard GET route renders in **both languages**, and no dashboard page leaks to a non-admin |
 | Booking race | Concurrent requests for the last seat in a slot: exactly one wins |
@@ -513,6 +513,10 @@ timeline
 ---
 
 ## 🛠️ December 2026 review
+
+The home page now opens with a short film across the Kingdom (Najdi heritage, AlUla, the Edge of the World, Jeddah, Riyadh) behind the headline.
+
+<img src="docs/screenshots/hero-film-scenes.jpg" alt="The five scenes of the home hero film" width="100%">
 
 A full pass over the public site and the dashboard: framework messages in Arabic, broken calls to action, field errors that never showed, proxy trust, SEO, account privacy, dashboard wording, legal content, and a licensed photo and video set that works from phone to laptop. Every change, with a screenshot, is in **[docs/CHANGES-2026-12.md](docs/CHANGES-2026-12.md)**.
 

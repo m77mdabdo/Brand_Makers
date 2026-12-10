@@ -80,13 +80,16 @@
                 <a
                     href="{{ route_in_locale(app()->getLocale() === 'ar' ? 'en' : 'ar') ?? lroute('home') }}"
                     class="inline-flex min-h-[44px] items-center rounded-full border border-line px-3.5 text-sm font-bold text-petrol transition hover:border-petrol hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol"
-                    aria-label="{{ __('site.nav.switch_language_label') }}"
                     {{-- hreflang + rel=alternate make the toggle a machine-
                          readable language link, not just a styled anchor. --}}
                     hreflang="{{ app()->getLocale() === 'ar' ? 'en' : 'ar' }}"
                     rel="alternate"
                 >
-                    {{ app()->getLocale() === 'ar' ? __('site.nav.switch_to_english') : __('site.nav.switch_to_arabic') }}
+                    {{-- The spoken name keeps the visible word ("English"), so
+                         someone using voice control can say what they see
+                         (WCAG 2.5.3); the hidden prefix adds the purpose. --}}
+                    <span class="sr-only">{{ __('site.nav.switch_language_label') }}: </span>
+                    <span lang="{{ app()->getLocale() === 'ar' ? 'en' : 'ar' }}">{{ app()->getLocale() === 'ar' ? __('site.nav.switch_to_english') : __('site.nav.switch_to_arabic') }}</span>
                 </a>
 
                 {{--

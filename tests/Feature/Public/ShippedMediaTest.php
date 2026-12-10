@@ -109,4 +109,39 @@ class ShippedMediaTest extends TestCase
             $this->assertFileExists(public_path('videos/'.$file));
         }
     }
+
+    public function test_the_home_hero_plays_the_kingdom_film_politely(): void
+    {
+        foreach (['kingdom-1080.mp4', 'kingdom-720.mp4', 'kingdom-portrait.mp4', 'kingdom-poster.webp', 'kingdom-portrait-poster.webp'] as $file) {
+            $this->assertFileExists(public_path('videos/hero/'.$file));
+        }
+
+        $html = $this->get('/')->assertOk()->getContent();
+        $hero = substr($html, strpos($html, 'data-hero'), 9000);
+
+        // Three encodings, chosen by the screen.
+        $this->assertStringContainsString('kingdom-portrait.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)"', $hero);
+        $this->assertStringContainsString('kingdom-1080.mp4" type="video/mp4" media="(min-width: 1280px)"', $hero);
+        // Nothing downloads or autoplays on its own: JS starts it, and not under reduced motion.
+        $this->assertStringContainsString('preload="none"', $hero);
+        $this->assertStringNotContainsString(' autoplay', $hero);
+        $this->assertStringContainsString('prefers-reduced-motion: reduce', $hero);
+        // A real poster paints first, and there is a pause control.
+        $this->assertStringContainsString('kingdom-poster.webp', $hero);
+        $this->assertStringContainsString(__('site.video.pause'), $hero);
+        // The place names follow the scenes, and the backdrop is described once.
+        $this->assertStringContainsString(__('site.hero.film.places.alula'), $hero);
+        $this->assertStringContainsString(__('site.hero.film.label'), $hero);
+    }
+
+    public function test_the_hero_film_place_names_exist_in_both_languages(): void
+    {
+        foreach (['ar', 'en'] as $locale) {
+            app()->setLocale($locale);
+
+            foreach (['heritage', 'alula', 'edge', 'jeddah', 'riyadh'] as $place) {
+                $this->assertNotSame('site.hero.film.places.'.$place, __('site.hero.film.places.'.$place), "{$locale}: {$place}");
+            }
+        }
+    }
 }
