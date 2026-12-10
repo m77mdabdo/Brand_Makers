@@ -18,9 +18,14 @@
 
     <article class="section pt-8">
         <div class="wrap max-w-3xl">
-            @if ($article->cover_image)
-                <img src="{{ Storage::url($article->cover_image) }}" alt="" class="mb-8 w-full rounded-3xl border border-line object-cover">
-            @endif
+            <x-picture
+                :key="'articles/'.$article->slug"
+                :upload="$article->cover_image"
+                :alt="__('site.media.articles/'.$article->slug)"
+                sizes="(min-width: 768px) 768px, 100vw"
+                :eager="true"
+                class="mb-8 aspect-[3/2] w-full rounded-3xl border border-line object-cover"
+            />
 
             {{-- Sanitised on write, never on render — see
                  HtmlSanitizerService. --}}
@@ -31,7 +36,7 @@
                 'headline' => $article->title,
                 'datePublished' => $article->published_at?->toIso8601String(),
                 'dateModified' => $article->updated_at?->toIso8601String(),
-                'image' => $article->cover_image ? url(Storage::url($article->cover_image)) : asset('og-image.jpg'),
+                'image' => app(App\Services\Seo\SeoTagService::class)->photoOf($article) ?? asset('og-image.jpg'),
                 'inLanguage' => app()->getLocale(),
                 'mainEntityOfPage' => url()->current(),
                 'author' => ['@type' => 'Organization', 'name' => __('site.brand.name')],

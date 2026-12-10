@@ -13,10 +13,14 @@
                 <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($articles as $article)
                         <li>
-                            <a href="{{ lroute('articles.show', $article) }}" class="card flex h-full flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol">
-                                @if ($article->cover_image)
-                                    <img src="{{ Storage::url($article->cover_image) }}" alt="" loading="lazy" class="mb-4 h-40 w-full rounded-2xl object-cover">
-                                @endif
+                            <a href="{{ lroute('articles.show', $article) }}" class="card flex h-full flex-col overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol">
+                                <x-picture
+                                    :key="'articles/'.$article->slug"
+                                    :upload="$article->cover_image"
+                                    :alt="__('site.media.articles/'.$article->slug)"
+                                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                                    class="-mx-7 -mt-7 mb-6 aspect-[3/2] w-[calc(100%+3.5rem)] max-w-none object-cover"
+                                />
 
                                 <time class="text-xs font-bold uppercase tracking-wide text-muted-ink" datetime="{{ $article->published_at?->toDateString() }}">
                                     {{ $article->published_at?->translatedFormat('j F Y') }}

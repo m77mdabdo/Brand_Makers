@@ -10,9 +10,14 @@
     <article class="section pt-8">
         <div class="wrap grid gap-10 lg:grid-cols-3">
             <div class="lg:col-span-2">
-                @if ($service->cover_image)
-                    <img src="{{ Storage::url($service->cover_image) }}" alt="" class="mb-8 w-full rounded-3xl border border-line object-cover">
-                @endif
+                <x-picture
+                    :key="'services/'.$service->slug"
+                    :upload="$service->cover_image"
+                    :alt="__('site.media.services/'.$service->slug)"
+                    sizes="(min-width: 1024px) 800px, 100vw"
+                    :eager="true"
+                    class="mb-8 aspect-[3/2] w-full rounded-3xl border border-line object-cover"
+                />
 
                 {{-- Admin-authored HTML, sanitised on WRITE by
                      HtmlSanitizerService against the narrow 'article'

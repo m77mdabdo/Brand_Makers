@@ -10,6 +10,18 @@
         $page->title => null,
     ]" />
 
+    @if (App\Support\ShippedImages::has('pages/'.$page->slug))
+        <div class="wrap mt-8 max-w-5xl">
+            <x-picture
+                :key="'pages/'.$page->slug"
+                :alt="__('site.media.pages/'.$page->slug)"
+                sizes="(min-width: 1024px) 1024px, 100vw"
+                :eager="true"
+                class="aspect-[3/2] w-full rounded-3xl border border-line object-cover sm:aspect-[21/9]"
+            />
+        </div>
+    @endif
+
     <article class="section pt-8">
         <div class="wrap max-w-3xl">
             {{-- Admin-authored HTML, sanitised on WRITE against the narrow

@@ -2,8 +2,13 @@
 
 namespace App\Services\Seo;
 
+use App\Models\Article;
+use App\Models\Page;
+use App\Models\Service;
 use App\Services\Cms\SettingsRepository;
+use App\Support\ShippedImages;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -75,9 +80,45 @@ class SeoTagService
     {
         $ogImage = $this->fromSeoMeta($model, 'og_image', translated: false);
 
-        return $ogImage
-            ? asset($ogImage)
-            : asset('og-image.jpg');
+        if ($ogImage) {
+            return asset($ogImage);
+        }
+
+        // Then the page's own photo, so a shared service or article link
+        // previews with its picture rather than the generic site card:
+        // an uploaded cover first, else the photo that ships for it.
+        return $this->photoOf($model) ?? asset('og-image.jpg');
+    }
+
+    /**
+     * The photograph that represents a record: its uploaded cover, else the
+     * shipped image for its type and slug (services/…, articles/…,
+     * pages/…). A 1200px file: wide enough for every link preview.
+     */
+    public function photoOf(?Model $model): ?string
+    {
+        if (! $model) {
+            return null;
+        }
+
+        if (! empty($model->cover_image)) {
+            return url(Storage::url($model->cover_image));
+        }
+
+        $folder = match (true) {
+            $model instanceof Service => 'services',
+            $model instanceof Article => 'articles',
+            $model instanceof Page => 'pages',
+            default => null,
+        };
+
+        if (! $folder || ! $model->slug) {
+            return null;
+        }
+
+        $shipped = ShippedImages::get("{$folder}/{$model->slug}");
+
+        return $shipped ? $shipped['src'] : null;
     }
 
     /**

@@ -394,4 +394,33 @@ return [
         'privacy_link' => 'سياسة الخصوصية',
         'terms_link' => 'الشروط والأحكام',
     ],
+    // Alt text for the photographs that ship with the site
+    // (public/images, see App\Support\ShippedImages). Keyed by image key.
+    'video' => [
+        'pause' => 'إيقاف الفيديو مؤقتًا',
+        'play' => 'تشغيل الفيديو',
+    ],
+
+    'media' => [
+        'services/llc-formation' => 'يد توقّع أوراق تأسيس شركة على مكتب',
+        'services/foreign-investment-licence' => 'أعلام دول ترفرف أمام مبنى زجاجي',
+        'services/company-acquisition' => 'رجلا أعمال يتصافحان بعد الاتفاق على صفقة',
+        'services/commercial-registration' => 'ختم خشبي فوق مستند رسمي',
+        'services/national-address-bank-account' => 'شخص يستخدم بطاقته البنكية أمام حاسوبه',
+        'services/municipal-sector-licences' => 'صاحب متجر مبتسم يحمل مفاتيح محله الجديد',
+        'services/post-formation-services' => 'محاسب يراجع الأرقام بالآلة الحاسبة',
+        'services/consulting-and-studies' => 'رسوم بيانية وتقارير على طاولة أثناء إعداد دراسة جدوى',
+        'pages/about' => 'مستشار يعرض خطة على فريق حول طاولة اجتماعات',
+        'pages/why-invest-saudi-arabia' => 'طريق تحفّه النخيل وأبراج قيد الإنشاء في السعودية',
+        'pages/activities' => 'موظفتان تتابعان العمل داخل مستودع',
+        'pages/our-process' => 'فريق يرسم خطة العمل على لوح أبيض',
+        'articles/llc-formation-step-by-step' => 'قائمة مهام يُؤشَّر على بنودها بالقلم',
+        'articles/formation-vs-acquisition' => 'حصانا شطرنج أبيض وأسود متقابلان',
+        'articles/foreign-investment-licence-guide' => 'العلم السعودي على واجهة مبنى تحيط به النخيل',
+        'articles/full-foreign-ownership-activities' => 'يد تشير إلى خريطة العالم المليئة بالدبابيس',
+        'articles/after-formation-tax-zakat-insurance' => 'يدان تمسكان نماذج ضريبية بجوار آلة حاسبة',
+        'home/saudi-growth' => 'أبراج زجاجية حديثة ونخيل على طريق في الرياض',
+        'videos/consultation' => 'فريق يناقش خطة تأسيس شركة حول طاولة اجتماعات',
+    ],
+
 ];

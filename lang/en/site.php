@@ -387,4 +387,33 @@ return [
         'privacy_link' => 'Privacy policy',
         'terms_link' => 'Terms & conditions',
     ],
+    // Alt text for the photographs that ship with the site
+    // (public/images, see App\Support\ShippedImages). Keyed by image key.
+    'video' => [
+        'pause' => 'Pause video',
+        'play' => 'Play video',
+    ],
+
+    'media' => [
+        'services/llc-formation' => 'A hand signing company formation papers at a desk',
+        'services/foreign-investment-licence' => 'National flags flying in front of a glass building',
+        'services/company-acquisition' => 'Two businessmen shaking hands on a deal',
+        'services/commercial-registration' => 'A wooden stamp resting on an official document',
+        'services/national-address-bank-account' => 'A person using a bank card at a laptop',
+        'services/municipal-sector-licences' => 'A smiling shop owner holding the keys to his new store',
+        'services/post-formation-services' => 'An accountant checking figures on a calculator',
+        'services/consulting-and-studies' => 'Charts and reports on a table during a feasibility study',
+        'pages/about' => 'A consultant presenting a plan to a team around a meeting table',
+        'pages/why-invest-saudi-arabia' => 'A palm-lined road and towers under construction in Saudi Arabia',
+        'pages/activities' => 'Two staff members checking work inside a warehouse',
+        'pages/our-process' => 'A team sketching a work plan on a whiteboard',
+        'articles/llc-formation-step-by-step' => 'A checklist being ticked off with a pen',
+        'articles/formation-vs-acquisition' => 'A black and a white chess knight facing each other',
+        'articles/foreign-investment-licence-guide' => 'The Saudi flag on a building front lined with palm trees',
+        'articles/full-foreign-ownership-activities' => 'A hand pointing at a world map full of pins',
+        'articles/after-formation-tax-zakat-insurance' => 'Hands holding tax forms next to a calculator',
+        'home/saudi-growth' => 'Modern glass towers and palm trees along a road in Riyadh',
+        'videos/consultation' => 'A team discussing a company formation plan around a meeting table',
+    ],
+
 ];

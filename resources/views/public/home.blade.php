@@ -93,12 +93,22 @@
 
                 <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($services as $service)
-                        <li class="card flex flex-col">
-                            <span class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-petrol text-white" aria-hidden="true">
-                                <x-public.service-icon :name="$service->icon" />
-                            </span>
-                            <h3 class="text-lg font-extrabold">{{ $service->name }}</h3>
-                            <p class="mt-2 text-sm text-muted-ink">{{ $service->summary }}</p>
+                        <li>
+                            <a href="{{ lroute('services.show', $service) }}" class="card flex h-full flex-col overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol">
+                                <x-picture
+                                    :key="'services/'.$service->slug"
+                                    :upload="$service->cover_image"
+                                    :alt="__('site.media.services/'.$service->slug)"
+                                    sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
+                                    class="-mx-7 -mt-7 mb-6 aspect-[3/2] w-[calc(100%+3.5rem)] max-w-none object-cover"
+                                />
+                                <span class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-petrol text-white" aria-hidden="true">
+                                    <x-public.service-icon :name="$service->icon" />
+                                </span>
+                                <h3 class="text-lg font-extrabold">{{ $service->name }}</h3>
+                                <p class="mt-2 flex-1 text-sm text-muted-ink">{{ $service->summary }}</p>
+                                <span class="mt-4 text-sm font-bold text-orange-ink">{{ __('site.services.read_more') }}</span>
+                            </a>
                         </li>
                     @endforeach
                 </ul>
@@ -322,14 +332,25 @@
                     <h2>{{ __('site.why_saudi.title') }}</h2>
                 </div>
 
-                <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($whySaudi as $reason)
-                        <li class="rounded-2xl border border-line bg-cream-2/40 p-6">
-                            <h3 class="text-base font-black text-ink">{{ $reason->title }}</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-muted-ink">{{ $reason->description }}</p>
-                        </li>
-                    @endforeach
-                </ul>
+                {{-- Photo beside the reasons on wide screens, above them
+                     on narrow ones: the place is the argument. --}}
+                <div class="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+                    <x-picture
+                        key="home/saudi-growth"
+                        :alt="__('site.media.home/saudi-growth')"
+                        sizes="(min-width: 1024px) 480px, 100vw"
+                        class="aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:sticky lg:top-28 lg:aspect-[4/5]"
+                    />
+
+                    <ul class="grid gap-5 sm:grid-cols-2">
+                        @foreach ($whySaudi as $reason)
+                            <li class="rounded-2xl border border-line bg-cream-2/40 p-6">
+                                <h3 class="text-base font-black text-ink">{{ $reason->title }}</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-muted-ink">{{ $reason->description }}</p>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
 
                 <div class="mt-8 text-center">
                     <a href="{{ lroute('pages.why-saudi') }}" class="btn btn-ghost-dark">{{ __('site.why_saudi.view_all') }}</a>
@@ -412,14 +433,26 @@
 
                 <ul class="grid gap-5 md:grid-cols-3">
                     @foreach ($articles as $article)
-                        <li class="card flex h-full flex-col">
-                            <time class="text-xs font-bold uppercase tracking-wide text-muted-ink" datetime="{{ $article->published_at?->toDateString() }}">
-                                {{ $article->published_at?->translatedFormat('j F Y') }}
-                            </time>
-                            <h3 class="mt-2 text-lg font-extrabold">{{ $article->title }}</h3>
-                            @if ($article->excerpt)
-                                <p class="mt-2 flex-1 text-sm text-muted-ink">{{ $article->excerpt }}</p>
-                            @endif
+                        <li>
+                            {{-- The whole card opens the article; it used to be a
+                                 dead card with no link at all. --}}
+                            <a href="{{ lroute('articles.show', $article) }}" class="card flex h-full flex-col overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol">
+                                <x-picture
+                                    :key="'articles/'.$article->slug"
+                                    :upload="$article->cover_image"
+                                    :alt="__('site.media.articles/'.$article->slug)"
+                                    sizes="(min-width: 768px) 400px, 100vw"
+                                    class="-mx-7 -mt-7 mb-6 aspect-[3/2] w-[calc(100%+3.5rem)] max-w-none object-cover"
+                                />
+                                <time class="text-xs font-bold text-muted-ink" datetime="{{ $article->published_at?->toDateString() }}">
+                                    {{ $article->published_at?->translatedFormat('j F Y') }}
+                                </time>
+                                <h3 class="mt-2 text-lg font-extrabold">{{ $article->title }}</h3>
+                                @if ($article->excerpt)
+                                    <p class="mt-2 flex-1 text-sm text-muted-ink">{{ $article->excerpt }}</p>
+                                @endif
+                                <span class="mt-4 text-sm font-bold text-orange-ink">{{ __('site.articles.read_more') }}</span>
+                            </a>
                         </li>
                     @endforeach
                 </ul>
@@ -432,10 +465,18 @@
     {{-- ------------------------------------------------------------- --}}
     <section id="booking" class="section scroll-mt-24 pt-0">
         <div class="wrap">
-            <div class="rounded-[2rem] bg-[linear-gradient(120deg,#B84A15,#8C370D)] p-10 text-center text-white sm:p-14">
-                <h2 class="text-3xl font-black sm:text-4xl">{{ __('site.home_booking.title') }}</h2>
-                <p class="mx-auto mt-4 max-w-lg text-lg text-white/95">{{ __('site.home_booking.lead') }}</p>
-                <a href="{{ lroute('booking') }}" class="btn btn-white btn-on-dark mt-7">{{ __('site.home_booking.cta') }}</a>
+            <div class="grid overflow-hidden rounded-[2rem] bg-[linear-gradient(120deg,#B84A15,#8C370D)] text-white lg:grid-cols-2">
+                <div class="flex flex-col justify-center p-10 text-center sm:p-14 lg:text-start">
+                    <h2 class="text-3xl font-black sm:text-4xl">{{ __('site.home_booking.title') }}</h2>
+                    <p class="mx-auto mt-4 max-w-lg text-lg text-white/95 lg:mx-0">{{ __('site.home_booking.lead') }}</p>
+                    <div><a href="{{ lroute('booking') }}" class="btn btn-white btn-on-dark mt-7">{{ __('site.home_booking.cta') }}</a></div>
+                </div>
+
+                <x-public.ambient-video
+                    name="consultation"
+                    :label="__('site.media.videos/consultation')"
+                    class="aspect-video lg:aspect-auto lg:h-full"
+                />
             </div>
         </div>
     </section>
