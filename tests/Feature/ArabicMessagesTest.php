@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\RateLimiter;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -72,6 +73,26 @@ class ArabicMessagesTest extends TestCase
         $this->post('/login', ['email' => $user->email, 'password' => 'wrong-password']);
 
         $this->assertStringNotContainsString('auth.', session('errors')->first('email'));
+    }
+
+    public function test_bilingual_dashboard_fields_are_named_in_words_not_keys(): void
+    {
+        $fields = collect(File::allFiles(app_path('Http/Requests')))
+            ->flatMap(fn ($file) => preg_match_all("/'([a-z_]+)\\.(?:ar|en)'/", $file->getContents(), $m) ? $m[1] : [])
+            ->unique();
+
+        $this->assertNotEmpty($fields);
+
+        foreach (['ar', 'en'] as $locale) {
+            app()->setLocale($locale);
+
+            foreach ($fields as $field) {
+                foreach (['ar', 'en'] as $suffix) {
+                    $message = validator([], ["{$field}.{$suffix}" => 'required'])->errors()->first();
+                    $this->assertStringNotContainsString("{$field}.{$suffix}", $message, "{$locale}: {$field}.{$suffix}");
+                }
+            }
+        }
     }
 
     /**
